@@ -4,21 +4,44 @@ greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++11
 
-# You can make your code fail to compile if it uses deprecated APIs.
-# In order to do so, uncomment the following line.
-#DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
+# 项目信息
+TARGET = serialport_assistant
+TEMPLATE = app
 
+# 包含路径
+INCLUDEPATH += include
+
+# 源文件路径
 SOURCES += \
-    main.cpp \
-    mainwindow.cpp
+    src/main.cpp \
+    src/mainwindow.cpp
 
+# 头文件路径
 HEADERS += \
-    mainwindow.h
+    include/mainwindow.h
 
+# UI文件路径
 FORMS += \
-    mainwindow.ui
+    ui/mainwindow.ui
 
-# Default rules for deployment.
+# 资源文件
+RESOURCES += resources/resources.qrc
+
+# 应用图标
+win32:RC_ICONS = resources/icons/icon.ico
+macx:ICON = resources/icons/icon.icns
+
+# 输出目录设置
+DESTDIR = $$PWD
+OBJECTS_DIR = build/obj
+MOC_DIR = build/moc
+RCC_DIR = build/rcc
+UI_DIR = build/ui
+
+# 禁用已弃用的API
+DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000
+
+# 部署设置
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target

@@ -1,54 +1,57 @@
-# C++ objects and libs
-*.slo
-*.lo
+# 编译产物
 *.o
-*.a
-*.la
-*.lai
-*.so
+*.obj
+*.exe
 *.dll
+*.so
 *.dylib
+*.a
+*.lib
+*.pdb
 
-# Qt-es
-object_script.*.Release
-object_script.*.Debug
-*_plugin_import.cpp
-/.qmake.cache
-/.qmake.stash
-*.pro.user
-*.pro.user.*
-*.qbs.user
-*.qbs.user.*
-*.moc
+# Qt特定文件
 moc_*.cpp
 moc_*.h
-qrc_*.cpp
 ui_*.h
-*.qmlc
-*.jsc
-Makefile*
-*build-*
+qrc_*.cpp
+*.pro.user
+*.pro.user.*
 
-# Qt unit tests
-target_wrapper.*
-
-# QtCreator
-*.autosave
-
-# QtCreator Qml
-*.qmlproject.user
-*.qmlproject.user.*
-
-# QtCreator CMake
-CMakeLists.txt.user*
-
-# Executables
-*.exe
-*.app
-serialport_assistant
-
-# Build directories
+# 构建目录
 build/
-build-*/
 debug/
 release/
+Debug/
+Release/
+
+# qmake生成文件
+Makefile
+Makefile.*
+.qmake.stash
+
+# 可执行文件
+serialport_assistant
+serialport_assistant.exe
+
+# IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 临时文件
+*.autosave
+*.bak
+*.tmp
+*_backup
+
+# 文档生成
+docs/html/
+docs/latex/
+
+# 测试覆盖率
+*.gcda
+*.gcno
+*.gcov
